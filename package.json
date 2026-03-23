@@ -5,10 +5,10 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:server": "npm run dev -w packages/server",
-    "dev:web": "npm run dev -w packages/web",
-    "dev": "npm run build -w packages/shared && npm run build -w packages/server && (npm run dev:server & npm run dev:web)",
-    "build": "npm run build -w packages/shared && npm run build -w packages/server"
+    "dev:server": "bun --filter @orderflow/server dev",
+    "dev:web": "bun --filter @orderflow/web dev",
+    "dev": "bun run build && (bun run dev:server & bun run dev:web)",
+    "build": "bun --filter @orderflow/shared build && bun --filter @orderflow/server build"
   },
   "engines": {
     "node": ">=18"

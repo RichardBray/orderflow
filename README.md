@@ -1,15 +1,15 @@
 # OrderFlow
 
-An e-commerce order processing demo app that generates realistic, correlated observability signals (logs, metrics, traces, errors) to showcase [Better Stack's AI SRE](https://betterstack.com). The app includes six failure scenarios where errors are *caused by* degrading signals — so the AI SRE can trace errors back to root causes across logs, metrics, and traces.
+An e-commerce order processing application with full observability — correlated logs, metrics, traces, and errors sent to [Better Stack](https://betterstack.com). Includes built-in failure scenarios that reproduce real production incidents so the AI SRE can trace errors back to root causes.
 
 ## Why this exists
 
-Better Stack's AI SRE (powered by Claude Sonnet 4.6) can correlate signals across logs, metrics, and traces to diagnose production incidents. This app generates the kind of realistic, interconnected telemetry it needs to demonstrate that capability:
+Better Stack's AI SRE (powered by Claude Sonnet 4.6) correlates signals across logs, metrics, and traces to diagnose production incidents. OrderFlow generates interconnected telemetry across its services:
 
 - A metric spike in `db.pool.active` correlates with logs saying "Pool at 80%" which correlate with traces showing `db.query` spans timing out, which ultimately cause a `DatabaseConnectionError`
 - All signals share a `trace_id`, so the AI SRE can follow the chain from symptom to root cause
 
-The app doesn't fake signals. Instead, it runs background order traffic through simulators with tunable knobs (connection pool size, payment latency, disk usage). Scenarios manipulate those knobs, and the traffic naturally produces degraded telemetry.
+Background order traffic flows through the services continuously. When a failure scenario degrades a service (e.g. shrinking the connection pool or spiking payment latency), the traffic naturally produces correlated telemetry — the scenarios cause real degradation, not synthetic signals.
 
 ## Architecture
 
@@ -76,14 +76,14 @@ This builds the shared and server packages, then starts:
 
 Open http://localhost:5173 in your browser. The frontend has:
 
-- **Health status** — polls `/api/health` every 3s, reflects real simulator state (healthy/degraded/unhealthy)
+- **Health status** — polls `/api/health` every 3s, reflects live service state (healthy/degraded/unhealthy)
 - **Create Order** button — manually creates an order through the full pipeline (inventory check → payment → save)
 - **Traffic toggle** — starts background order traffic every 2-5 seconds
 - **Auto-Run toggle** — cycles through all scenarios automatically with 30s pauses
 - **Scenario cards** — start/stop individual failure scenarios
 - **Event Log** — live SSE stream showing scenario progress and order successes/failures
 
-### Basic demo flow
+### Basic flow
 
 1. Click **Traffic: ON** to start background orders
 2. Watch green `order_success` events appear in the Event Log
@@ -107,14 +107,13 @@ Gradually exhausts the database connection pool until all queries fail.
 - Traces: `db.query` spans show increasing latency, then errors
 - Error: `DatabaseConnectionError: Connection pool exhausted`
 
-**How to test:**
 ```bash
 curl -X POST http://localhost:3001/api/scenarios/traffic/start
 curl -X POST http://localhost:3001/api/scenarios/db-exhaustion/start
 # Wait ~40s for the failure stage, then:
 curl -X POST http://localhost:3001/api/orders \
   -H 'Content-Type: application/json' \
-  -d '{"customerId":"test","items":[{"productId":"WIDGET-001","name":"Blue Widget","quantity":1,"price":29.99}]}'
+  -d '{"customerId":"cust_1234","items":[{"productId":"WIDGET-001","name":"Blue Widget","quantity":1,"price":29.99}]}'
 # Returns 500: DatabaseConnectionError
 ```
 
@@ -130,14 +129,13 @@ Payment gateway latency spikes until requests exceed the timeout threshold.
 - Traces: `payment-gateway.process` span duration exceeds timeout, span has error status
 - Error: `PaymentTimeoutError: Payment timed out after 2000ms (gateway latency: 2659ms)`
 
-**How to test:**
 ```bash
 curl -X POST http://localhost:3001/api/scenarios/traffic/start
 curl -X POST http://localhost:3001/api/scenarios/payment-timeout/start
 # Wait ~16s for the critical stage, then:
 curl -X POST http://localhost:3001/api/orders \
   -H 'Content-Type: application/json' \
-  -d '{"customerId":"test","items":[{"productId":"WIDGET-001","name":"Blue Widget","quantity":1,"price":29.99}]}'
+  -d '{"customerId":"cust_1234","items":[{"productId":"WIDGET-001","name":"Blue Widget","quantity":1,"price":29.99}]}'
 # Returns 500: PaymentTimeoutError
 ```
 
@@ -178,7 +176,7 @@ Disk usage climbs from 20% to 100%.
 
 ### N+1 Query
 
-Simulates excessive per-item database queries causing slowdowns.
+Excessive per-item database queries causing slowdowns.
 
 **Stages:** warning (15ms query latency) → degraded (30ms) → critical (50ms)
 
@@ -191,7 +189,7 @@ Simulates excessive per-item database queries causing slowdowns.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/health` | System health with live simulator state |
+| GET | `/api/health` | System health with live service state |
 | GET | `/api/inventory` | List products |
 | POST | `/api/orders` | Create an order |
 | GET | `/api/orders` | List orders |

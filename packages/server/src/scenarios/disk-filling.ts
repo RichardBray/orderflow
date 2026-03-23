@@ -1,5 +1,5 @@
 import type { ScenarioDefinition } from '@orderflow/shared';
-import { disk } from '../simulators/disk';
+import { disk } from '../providers/disk';
 import { logger } from '../logger';
 
 export const diskFillingScenario: ScenarioDefinition = {

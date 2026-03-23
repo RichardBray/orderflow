@@ -6,7 +6,7 @@ const leakedBuffers: Buffer[] = [];
 export const memoryLeakScenario: ScenarioDefinition = {
   id: 'memory-leak',
   name: 'Memory Leak',
-  description: 'Simulates a memory leak that causes GC pressure, slowing spans and eventually crashing',
+  description: 'Memory leak causing GC pressure, slowing spans and eventually crashing',
   stages: [
     {
       name: 'warning',

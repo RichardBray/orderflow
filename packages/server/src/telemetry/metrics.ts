@@ -1,6 +1,6 @@
 import { metrics } from '@opentelemetry/api';
-import { db } from '../simulators/database';
-import { disk } from '../simulators/disk';
+import { db } from '../providers/database';
+import { disk } from '../providers/disk';
 
 const meter = metrics.getMeter('orderflow-api');
 

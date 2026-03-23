@@ -17,7 +17,7 @@ export function App() {
     <div style={styles.container}>
       <header style={styles.header}>
         <h1 style={styles.title}>OrderFlow</h1>
-        <span style={styles.subtitle}>Observability Demo</span>
+        <span style={styles.subtitle}>Order Management</span>
       </header>
 
       <div style={styles.topRow}>

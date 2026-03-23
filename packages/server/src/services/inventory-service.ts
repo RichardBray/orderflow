@@ -1,5 +1,5 @@
 import { trace, SpanStatusCode } from '@opentelemetry/api';
-import { db } from '../simulators/database';
+import { db } from '../providers/database';
 import { logger } from '../logger';
 import { dbQueryCounter, dbQueryLatency } from '../telemetry/metrics';
 

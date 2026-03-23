@@ -1,6 +1,6 @@
 import { trace, SpanStatusCode } from '@opentelemetry/api';
 import { v4 as uuid } from 'uuid';
-import { db } from '../simulators/database';
+import { db } from '../providers/database';
 import { checkStock, reserveStock } from './inventory-service';
 import { processOrderPayment } from './payment-service';
 import { logger } from '../logger';

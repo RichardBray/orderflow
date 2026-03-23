@@ -1,5 +1,5 @@
 import { trace, SpanStatusCode } from '@opentelemetry/api';
-import { paymentGateway } from '../simulators/payment-gateway';
+import { paymentGateway } from '../providers/payment-gateway';
 import { logger } from '../logger';
 import { paymentCounter, paymentLatency } from '../telemetry/metrics';
 import type { PaymentResult } from '@orderflow/shared';

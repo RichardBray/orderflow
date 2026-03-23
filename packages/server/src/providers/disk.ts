@@ -1,6 +1,6 @@
 import { logger } from '../logger';
 
-export class DiskSimulator {
+export class DiskManager {
   totalBytes = 100 * 1024 * 1024 * 1024; // 100 GB
   usedBytes = 20 * 1024 * 1024 * 1024;   // 20 GB
 
@@ -38,4 +38,4 @@ export class DiskFullError extends Error {
 }
 
 // Singleton
-export const disk = new DiskSimulator();
+export const disk = new DiskManager();

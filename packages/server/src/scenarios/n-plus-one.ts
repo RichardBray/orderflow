@@ -1,11 +1,11 @@
 import type { ScenarioDefinition } from '@orderflow/shared';
-import { db } from '../simulators/database';
+import { db } from '../providers/database';
 import { logger } from '../logger';
 
 export const nPlusOneScenario: ScenarioDefinition = {
   id: 'n-plus-one',
   name: 'N+1 Query',
-  description: 'Simulates N+1 query pattern causing excessive DB calls per request',
+  description: 'N+1 query pattern causing excessive DB calls per request',
   stages: [
     {
       name: 'warning',

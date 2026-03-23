@@ -1,5 +1,5 @@
 import type { ScenarioDefinition } from '@orderflow/shared';
-import { db } from '../simulators/database';
+import { db } from '../providers/database';
 import { logger } from '../logger';
 
 export const dbExhaustionScenario: ScenarioDefinition = {
@@ -13,7 +13,7 @@ export const dbExhaustionScenario: ScenarioDefinition = {
       apply() {
         db.connectionPoolSize = 10;
         db.queryLatencyMs = 50;
-        // Simulate connections being held open
+        // Connections being held open
         db.activeConnections = 6;
         logger.warn('DB pool at 60%', {
           activeConnections: db.activeConnections,

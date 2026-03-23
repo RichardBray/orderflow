@@ -3,7 +3,7 @@ import { logger } from '../logger';
 import { v4 as uuid } from 'uuid';
 import type { PaymentResult } from '@orderflow/shared';
 
-export class PaymentGatewaySimulator {
+export class PaymentGatewayClient {
   private tracer = trace.getTracer('orderflow-payment');
 
   // Tunable knobs
@@ -76,4 +76,4 @@ export class PaymentTimeoutError extends Error {
 }
 
 // Singleton
-export const paymentGateway = new PaymentGatewaySimulator();
+export const paymentGateway = new PaymentGatewayClient();

@@ -6,7 +6,7 @@ export interface QueryResult<T = any> {
   latencyMs: number;
 }
 
-export class DatabaseSimulator {
+export class DatabaseProvider {
   private store = new Map<string, any>();
   private tracer = trace.getTracer('orderflow-db');
 
@@ -51,7 +51,7 @@ export class DatabaseSimulator {
       const start = Date.now();
 
       try {
-        // Simulate latency
+        // Query latency
         await this.sleep(this.queryLatencyMs + Math.random() * this.queryLatencyMs * 0.5);
 
         let rows: T[] = [];
@@ -121,4 +121,4 @@ export class DatabaseConnectionError extends Error {
 }
 
 // Singleton
-export const db = new DatabaseSimulator();
+export const db = new DatabaseProvider();

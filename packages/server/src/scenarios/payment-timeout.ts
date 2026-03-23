@@ -1,5 +1,5 @@
 import type { ScenarioDefinition } from '@orderflow/shared';
-import { paymentGateway } from '../simulators/payment-gateway';
+import { paymentGateway } from '../providers/payment-gateway';
 import { logger } from '../logger';
 
 export const paymentTimeoutScenario: ScenarioDefinition = {

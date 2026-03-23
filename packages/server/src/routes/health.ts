@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { trace, SpanStatusCode } from '@opentelemetry/api';
 import { logger } from '../logger';
-import { db } from '../simulators/database';
-import { disk } from '../simulators/disk';
+import { db } from '../providers/database';
+import { disk } from '../providers/disk';
 import type { HealthStatus } from '@orderflow/shared';
 
 const router = Router();
