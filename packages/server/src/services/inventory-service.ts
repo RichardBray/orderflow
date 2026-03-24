@@ -22,13 +22,18 @@ const PRODUCTS: InventoryItem[] = [
 ];
 
 let seeded = false;
+let seedingPromise: Promise<void> | null = null;
 
 async function ensureSeeded() {
   if (seeded) return;
-  for (const product of PRODUCTS) {
-    await db.query('insert', `product:${product.productId}`, product);
-  }
-  seeded = true;
+  if (seedingPromise) return seedingPromise;
+  seedingPromise = (async () => {
+    for (const product of PRODUCTS) {
+      await db.query('insert', `product:${product.productId}`, product);
+    }
+    seeded = true;
+  })();
+  return seedingPromise;
 }
 
 export async function checkStock(productId: string, quantity: number): Promise<boolean> {
